@@ -7,4 +7,9 @@ import './style/main.css';
 
 //      JS
 //import { createNavBar } from './components/navbar.js';
+import { dom } from './components/dom.js';
+import { navigation } from './components/navigation.js';
 
+const { mainAsideNav, taskSection } = dom();
+
+navigation(mainAsideNav, taskSection);
