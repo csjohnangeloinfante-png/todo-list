@@ -18,16 +18,16 @@ export function navigation(mainAsideNav, taskSection){
         
         heading.classList.add('title-section');
         heading.textContent = page;
-
+        
         btnAddTaskInbox.classList.add('btn-add-task');
         btnAddTaskInbox.textContent = 'ADD TASK';
-
+        
         const taskList = document.createElement('div');
         taskList.classList.add('task-list');
-
-        taskSection.append(heading, btnAddTaskInbox);
-        taskSection.append(createTaskForm(btnAddTaskInbox, taskList,));
-        taskSection.append(taskList);
+        
+        taskSection.append(heading, btnAddTaskInbox, taskList);
+        
+        createTaskForm(btnAddTaskInbox, taskList, taskSection);
         break;
 
         case 'Today':
@@ -41,7 +41,28 @@ export function navigation(mainAsideNav, taskSection){
         heading.textContent = page;
         taskSection.append(heading);
         break;
+
+        case 'Project': {
+        const projectId = button.dataset.projectId;
+        const projectTitle = button.textContent;
+
+        heading.classList.add('title-section');
+        heading.textContent = projectTitle;
+
+        const btnAddTask = document.createElement('button');
+        btnAddTask.type = 'button';
+        btnAddTask.classList.add('btn-add-task');
+        btnAddTask.textContent = 'ADD TASK';
+
+        const taskList = document.createElement('div');
+        taskList.classList.add('task-list');
+
+        taskSection.append(heading, btnAddTask, taskList);
+        
+        createTaskForm(btnAddTask, taskList, taskSection, projectId);
+        break;
       }
+    }
   });
 
   const inboxButton = mainAsideNav.querySelector('[data-page="Inbox"]');
