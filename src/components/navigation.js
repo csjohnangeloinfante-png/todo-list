@@ -22,8 +22,12 @@ export function navigation(mainAsideNav, taskSection){
         btnAddTaskInbox.classList.add('btn-add-task');
         btnAddTaskInbox.textContent = 'ADD TASK';
 
+        const taskList = document.createElement('div');
+        taskList.classList.add('task-list');
+
         taskSection.append(heading, btnAddTaskInbox);
-        taskSection.append(createTaskForm(btnAddTaskInbox));
+        taskSection.append(createTaskForm(btnAddTaskInbox, taskList,));
+        taskSection.append(taskList);
         break;
 
         case 'Today':
@@ -39,4 +43,8 @@ export function navigation(mainAsideNav, taskSection){
         break;
       }
   });
+
+  const inboxButton = mainAsideNav.querySelector('[data-page="Inbox"]');
+  inboxButton.click();
+
 }

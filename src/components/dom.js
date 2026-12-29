@@ -42,6 +42,28 @@ export function dom() {
   btnAddProject.textContent = '+ Add a project'
   btnAddProject.classList.add('button-project');
 
+  btnAddProject.addEventListener('click', (event) =>{
+    const divProjectName = document.createElement('div');
+    const inputProjectName = document.createElement('input');
+    const projectAdd = document.createElement('button');
+    const projectCancel = document.createElement('button');
+
+    btnAddProject.remove();
+    btnAddProject.style.display = 'none';
+    
+    inputProjectName.placeholder = 'Input task title';    
+    projectAdd.textContent = 'Add';
+    projectCancel.textContent = 'Cancel';
+
+    inputProjectName.classList.add('input-project-name');
+    divProjectName.classList.add('project-name');
+    projectAdd.classList.add('project-add');
+    projectCancel.classList.add('project-cancel');
+
+    mainAsideNav.append(inputProjectName, divProjectName);
+    divProjectName.append(projectAdd, projectCancel);
+  })
+
   mainAsideNav.append(titleProject, btnAddProject);
   
   main.append(taskSection);
