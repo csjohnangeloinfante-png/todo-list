@@ -1,0 +1,188 @@
+/* =========================
+  TABLET (max-width: 900px)
+========================= */
+
+@media (max-width: 900px) {
+
+  .main-content {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .main-header {
+    padding: 2rem;
+  }
+
+  .main-aside-nav {
+    padding: 1rem .5rem;
+  }
+
+  .task-section {
+    width: 85%;
+  }
+
+  .project-item {
+    gap: .5rem;
+  }
+
+  .button-nav {
+    width: 110px;
+  }
+
+}
+
+
+/* =========================
+  MOBILE (max-width: 600px)
+========================= */
+
+@media (max-width: 600px) {
+
+  .main-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .main-header {
+    grid-column: 1;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .header-title {
+    font-size: 1.5rem;
+  }
+
+  .main-aside-nav {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: 1rem;
+  }
+
+  .main-aside-nav h1 {
+    width: 100%;
+    text-align: center;
+    margin: .5rem 0;
+  }
+
+  .button-nav {
+    width: auto;
+    min-width: 90px;
+    padding: .5rem;
+    font-size: .9rem;
+  }
+
+  .project-list {
+    width: 100%;
+    align-items: center;
+  }
+
+  .project-item {
+    width: 90%;
+    max-width: 250px;
+    gap: .5rem;
+  }
+
+  .project-button {
+    width: auto;
+    text-align: left;
+  }
+
+  .delete-project {
+    padding: 5px 10px;
+  }
+
+  .button-project {
+    width: 150px;
+    padding: .5rem;
+  }
+
+  .project-name {
+    width: 100%;
+  }
+
+  .input-project-name {
+    width: 90%;
+    text-align: center;
+  }
+
+  .main {
+    grid-column: 1;
+    min-height: 100vh;
+  }
+
+  .task-section {
+    width: 90%;
+    margin: 2rem auto;
+  }
+
+  .title-section {
+    width: 100%;
+  }
+
+  .form-task {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .task-item h3 {
+    font-size: 1rem;
+  }
+
+  .task-item p {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .task-priority {
+    font-size: 11px;
+  }
+
+}
+
+
+/* =========================
+  SMALL MOBILE (max-width: 380px)
+========================= */
+
+@media (max-width: 380px) {
+
+  .header-title {
+    font-size: 1.2rem;
+  }
+
+  .main-header {
+    padding: 1rem;
+  }
+
+  .button-nav {
+    min-width: 75px;
+    font-size: .8rem;
+  }
+
+  .task-section {
+    width: 95%;
+  }
+
+  .date-task {
+    flex-direction: column;
+  }
+
+  .date-task input,
+  .date-task select {
+    width: 100%;
+  }
+
+  .task-item {
+    font-size: .85rem;
+  }
+
+}

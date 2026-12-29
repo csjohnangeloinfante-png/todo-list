@@ -27,7 +27,6 @@
   background-color: transparent;
   border: none;
   font-size: 1rem;
-  border-bottom: 1px solid #e57373;
   padding: 0.5rem 0;
 }
 
@@ -68,7 +67,6 @@
   width: 50vw;
   margin: 0 auto;
   margin: 2rem auto;
-  text-align: center;
 }
 
 .title-section{
@@ -218,14 +216,43 @@
 }
 
 .delete-task {
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-size: 24px;
-    cursor: pointer;
-    margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #000000;
+  font-size: 24px;
+  cursor: pointer;
+  margin-left: auto;
 }
 
 .delete-task:hover {
     color: #a00000;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid #e57373;
+}
+
+.project-button {
+  flex: 1;
+}
+
+.delete-project {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.delete-project:hover {
+  color: rgb(164, 0, 0);
+}
+
+.btn-add-task{
+  text-align: center;
 }

@@ -40,3 +40,17 @@ export function getTasks(listId){
 
     return data.tasks[listId] || [];
 }
+
+
+export function deleteProject(projectId) {
+    const data = loadData();
+
+    data.projects = data.projects.filter(
+        project => project.id !== projectId
+    );
+
+    // Remove the project's saved tasks too
+    delete data.tasks[projectId];
+
+    saveData(data);
+}

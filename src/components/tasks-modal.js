@@ -34,24 +34,23 @@ function displayTask(task, taskList) {
     priority.style.backgroundColor = colors[task.priority];
     priority.classList.add('task-priority');
 
-    // Delete button
-const deleteButton = document.createElement('button');
-deleteButton.textContent = '×';
-deleteButton.type = 'button';
-deleteButton.classList.add('delete-task');
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = '×';
+      deleteButton.type = 'button';
+      deleteButton.classList.add('delete-task');
 
-deleteButton.addEventListener('click', () => {
-    const data = loadData();
-    const listId = taskList.dataset.listId;
+      deleteButton.addEventListener('click', () => {
+      const data = loadData();
+      const listId = taskList.dataset.listId;
 
-    const savedTasks = data.tasks[listId];
-    const index = Array.from(taskList.children).indexOf(taskItem);
+      const savedTasks = data.tasks[listId];
+      const index = Array.from(taskList.children).indexOf(taskItem);
 
-    savedTasks.splice(index, 1);
+      savedTasks.splice(index, 1);
 
-    saveData(data);
-    taskItem.remove();
-});
+      saveData(data);
+      taskItem.remove();
+  });
 
 
     if (checkbox.checked) {
@@ -209,21 +208,21 @@ export function createTaskForm(btnAddTaskInbox, taskList, taskSection, listId = 
           priority.classList.add('task-priority');
 
           const deleteButton = document.createElement('button');
-deleteButton.textContent = '×';
-deleteButton.type = 'button';
-deleteButton.classList.add('delete-task');
+          deleteButton.textContent = '×';
+          deleteButton.type = 'button';
+          deleteButton.classList.add('delete-task');
 
-deleteButton.addEventListener('click', () => {
-    const data = loadData();
-    const savedTasks = data.tasks[listId];
+      deleteButton.addEventListener('click', () => {
+      const data = loadData();
+      const savedTasks = data.tasks[listId];
 
-    const index = Array.from(taskList.children).indexOf(taskItem);
+      const index = Array.from(taskList.children).indexOf(taskItem);
 
-    savedTasks.splice(index, 1);
-
-    saveData(data);
-    taskItem.remove();
-});
+      savedTasks.splice(index, 1);
+      alert('Sure to delete it?');
+      saveData(data);
+      taskItem.remove();
+  });
 
 
         checkbox.addEventListener('change', () => {
@@ -239,7 +238,7 @@ deleteButton.addEventListener('click', () => {
         data.tasks[listId] = savedTasks;
         saveData(data);
     }
-});
+  });
 
       
           taskItem.append(checkbox, title, desc, dueDate, priority, deleteButton);

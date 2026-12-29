@@ -1,4 +1,4 @@
-import { loadData, addProject } from './local-storage.js';
+import { loadData, addProject, deleteProject } from './local-storage.js';
 
 export function dom() {
   const mainContent = document.getElementById('main-content');
@@ -44,21 +44,50 @@ export function dom() {
 
   projectList.classList.add('project-list');
 
-  const savedData = loadData();
+  function renderProject(project) {
 
-  savedData.projects.forEach(project => {
+  const projectItem = document.createElement('div');
+  const projectButton = document.createElement('button');
+  const deleteButton = document.createElement('button');
 
-    const projectButton = document.createElement('button');
+  projectItem.classList.add('project-item');
 
-    projectButton.type = 'button';
-    projectButton.classList.add('button-nav', 'project-button');
+  // Project title button
+  projectButton.type = 'button';
+  projectButton.classList.add('button-nav', 'project-button');
 
-    projectButton.textContent = project.title;
-    projectButton.dataset.page = 'Project';
-    projectButton.dataset.projectId = project.id;
+  projectButton.textContent = project.title;
+  projectButton.dataset.page = 'Project';
+  projectButton.dataset.projectId = project.id;
 
-    projectList.append(projectButton);
+  // Delete button
+  deleteButton.type = 'button';
+  deleteButton.classList.add('delete-project');
+  deleteButton.textContent = '×';
+
+  deleteButton.addEventListener('click', () => {
+
+    const confirmDelete = confirm(`Delete "${project.title}"?`);
+
+    if (!confirmDelete) return;
+
+    deleteProject(project.id);
+
+    projectItem.remove();
   });
+
+  projectItem.append(projectButton, deleteButton);
+
+  projectList.append(projectItem);
+}
+
+// Display saved projects
+const savedData = loadData();
+
+savedData.projects.forEach(project => {
+  renderProject(project);
+});
+
 
 
   btnAddProject.type = 'button';
@@ -113,23 +142,13 @@ export function dom() {
 
       addProject(newProject);
 
-      const projectButton = document.createElement('button');
+renderProject(newProject);
 
-      projectButton.type = 'button';
-      projectButton.classList.add('button-nav', 'project-button');
-      projectButton.textContent = projectTitle;
-      projectButton.dataset.page = 'Project';
-      projectButton.dataset.projectId = newProject.id;
-
-
-
-      projectList.append(projectButton);
 
       divProjectName.remove();
       btnAddProject.style.display = 'block';
     });
 
-    // Cancel project creation
     projectCancel.addEventListener('click', () => {
       divProjectName.remove();
       btnAddProject.style.display = 'block';
